@@ -28,7 +28,7 @@ dev = [
     "faker==40.44.0",
     "pytest-mock==3.17.0",
     "falcon==4.4.0",
-    "pyrefly==1.4.1",
+    "pyrefly==1.5.2",
     "polyfactory==3.5.0",
 ]
 
