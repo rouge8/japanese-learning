@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <!-- Required meta tags -->
@@ -24,7 +24,7 @@
       }
     </style>
 
-    <title>WK Apprentice - {%block title %}{% endblock %}</title>
+    <title>WK Apprentice - {% block title %}{% endblock %}</title>
   </head>
   <body>
     <nav class="navbar navbar-dark bg-primary">
@@ -38,9 +38,8 @@
       </div>
     </nav>
 
-    {%block body %}
+    {% block body %}
     {% endblock %}
-    <script data-goatcounter="https://wk-apprentice.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://wk-apprentice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

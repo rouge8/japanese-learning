@@ -18,11 +18,14 @@
                 {% if radical.subject.Radical.characters %}
                   {{ radical.subject.Radical.characters }}
                 {% else %}
-                  <img src="{{ "/radical-svg/" ~ radical.subject.Radical.character_svg_path }}" alt="radical for {{ radical.subject.Radical.meanings[0] }}" />
+                  <img
+                    src="{{ "/radical-svg/" ~ radical.subject.Radical.character_svg_path }}"
+                    alt="radical for {{ radical.subject.Radical.meanings[0] }}"
+                  >
                 {% endif %}
               </a>
             </p>
-            <p>{{ radical.subject.Radical.meanings | join(", ")}}</p>
+            <p>{{ radical.subject.Radical.meanings | join(", ") }}</p>
             <p class="fst-italic">Review {{ radical.available_at | display_time_remaining(now) }}</p>
           </div>
         {% endfor %}
@@ -41,8 +44,8 @@
                 {{ k.subject.Kanji.characters }}
               </a>
             </p>
-            <p>{{ k.subject.Kanji.readings | join(", ")}}</p>
-            <p>{{ k.subject.Kanji.meanings | join(", ")}}</p>
+            <p>{{ k.subject.Kanji.readings | join(", ") }}</p>
+            <p>{{ k.subject.Kanji.meanings | join(", ") }}</p>
             <p class="fst-italic">Review {{ k.available_at | display_time_remaining(now) }}</p>
           </div>
         {% endfor %}
@@ -62,7 +65,7 @@
               </a>
             </p>
             <p>{{ v.subject.Vocabulary.readings | join(", ") }}</p>
-            <p>{{ v.subject.Vocabulary.meanings | join(", ")}}</p>
+            <p>{{ v.subject.Vocabulary.meanings | join(", ") }}</p>
             <p class="fst-italic">Review {{ v.available_at | display_time_remaining(now) }}</p>
           </div>
         {% endfor %}
@@ -81,12 +84,11 @@
                 {{ kv.subject.KanaVocabulary.characters }}
               </a>
             </p>
-            <p>{{ kv.subject.KanaVocabulary.meanings | join(", ")}}</p>
+            <p>{{ kv.subject.KanaVocabulary.meanings | join(", ") }}</p>
             <p class="fst-italic">Review {{ kv.available_at | display_time_remaining(now) }}</p>
           </div>
         {% endfor %}
       </div>
     {% endif %}
-
   </div>
 {% endblock %}

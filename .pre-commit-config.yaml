@@ -50,13 +50,10 @@ repos:
     rev: 45.30.2
     hooks:
       - id: renovate-config-validator
-  - repo: https://github.com/rtts/djhtml
-    rev: 3.0.11
+  - repo: https://github.com/UnknownPlatypus/djangofmt-pre-commit
+    rev: v1.2.0
     hooks:
-      - id: djhtml
-        args:
-          - --tabwidth=2
-        types: [html]
+      - id: djangofmt
   - repo: local
     hooks:
       - id: logging.getLogger
