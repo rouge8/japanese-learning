@@ -40,25 +40,6 @@ repos:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix]
       - id: ruff-format
-  - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.7
-    hooks:
-      - id: uv-lock
-        name: uv-lock (anki-extract-kanji)
-        files: anki-extract-kanji/pyproject.toml
-        args: [--project, anki-extract-kanji]
-      - id: uv-lock
-        name: uv-lock (anki-newlines-to-br)
-        files: anki-newlines-to-br/pyproject.toml
-        args: [--project, anki-newlines-to-br]
-      - id: uv-lock
-        name: uv-lock (shirabe-jisho-to-anki)
-        files: shirabe-jisho-to-anki/pyproject.toml
-        args: [--project, shirabe-jisho-to-anki]
-      - id: uv-lock
-        name: uv-lock (wanikani-burn-kanji-to-anki)
-        files: wanikani-burnt-kanji-to-anki/pyproject.toml
-        args: [--project, wanikani-burnt-kanji-to-anki]
   - repo: https://github.com/PyCQA/doc8
     rev: v2.0.0
     hooks:
@@ -145,3 +126,23 @@ repos:
         files: '^\.github/workflows/.*'
         entry: gh actions-lock --verify
         pass_filenames: false
+      - id: uv-lock
+        name: uv lock
+        language: system
+        files:
+          glob:
+            - "**/pyproject.toml"
+            - "**/uv.lock"
+            - "**/uv.toml"
+        exclude:
+          glob:
+            - .mise/locks/*
+        entry: |
+          bash -c '
+            status=0
+            for project_dir in $(dirname "$@" | sort -u | grep -v '^\.$'); do
+              echo "Updating lockfile for ${project_dir}"
+              uv lock --project "${project_dir}" || status=1
+            done
+            exit $status
+          ' --

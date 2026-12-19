@@ -33,7 +33,7 @@ jobs:
           components: rustfmt
       - uses: jdx/mise-action@v5.2.6
         with:
-          install: false
+          install_args: uv
       - uses: Swatinem/rust-cache@v2.9.1
         with:
           workspaces: |
