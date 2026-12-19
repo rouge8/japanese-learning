@@ -92,7 +92,7 @@ repos:
             done
 
             for d in $(printf "%s\n" "${dirs[@]}" | sort -u); do
-              (cd "${d}" && cargo +stable fmt)
+              (cd "${d}" && cargo fmt --version && cargo fmt)
             done
           '
       - id: clippy
@@ -108,7 +108,7 @@ repos:
             done
 
             for d in $(printf "%s\n" "${dirs[@]}" | sort -u); do
-              (cd "${d}" && cargo +stable clippy -- -D warnings)
+              (cd "${d}" && cargo clippy -- -D warnings)
             done
           '
       - id: mise-fmt

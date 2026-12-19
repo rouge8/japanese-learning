@@ -23,17 +23,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - run: gh extension install github/gh-actions-lock
       - uses: actions/setup-python@v7.1.0
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772  # v1
-        with:
-          toolchain: 1.98.1
-          components: clippy
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772  # v1
-        with:
-          toolchain: nightly-2026-09-15
-          components: rustfmt
       - uses: jdx/mise-action@v5.2.6
-        with:
-          install_args: uv
       - uses: Swatinem/rust-cache@v2.9.1
         with:
           workspaces: |
@@ -111,10 +101,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772  # v1
+      - uses: jdx/mise-action@v5.2.6
         with:
-          toolchain: 1.98.1
-          components: llvm-tools-preview
+          working_directory: wanikani-apprentice
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@v2.82.7
         with:
